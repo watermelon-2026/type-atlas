@@ -358,5 +358,66 @@ window.TYPE_CASES = [
       "title": "电诈 摇滚 吴哥窟",
       "url": "https://www.bilibili.com/video/BV1ssAWzNESr/"
     }
+  },
+  {
+    "id": "angkor-thom-location",
+    "no": 13,
+    "title": "吴哥遗址：把塔尖藏进地名",
+    "use": [
+      "纪录片",
+      "视频制作",
+      "海报设计"
+    ],
+    "type": "地点标记",
+    "tags": [
+      "多语排版",
+      "字形定制",
+      "粗粝质感"
+    ],
+    "note": "粗白中文几乎横贯画面，字形上冒出的塔尖和背景石塔互相呼应。高棉文与英文在下方并排，让三种文字只占两层。",
+    "method": "把当地最易识别的轮廓嵌入一个字形，保留其余字的辨识度。下面两种语言共用一条基线，既紧凑又好读。",
+    "apply": "遗址纪录片地名卡、旅行视频转场、文化主题海报。",
+    "source": "用户提供的原始视频截图。",
+    "image": {
+      "path": "assets/screens/case-13.png",
+      "width": 884,
+      "height": 426,
+      "alt": "石塔背景上的白色中文地名字标，下方并排高棉文与 ANGKOR THOM。"
+    },
+    "work": {
+      "creator": "食贫道",
+      "title": "电诈 摇滚 吴哥窟",
+      "url": "https://www.bilibili.com/video/BV1ssAWzNESr/"
+    }
+  },
+  {
+    "id": "angkor-wat-red-caption",
+    "no": 14,
+    "title": "吴哥窟说明字幕：红色只给关键信息",
+    "use": [
+      "纪录片",
+      "视频制作"
+    ],
+    "type": "解释字幕",
+    "tags": [
+      "局部撞色",
+      "字幕层级",
+      "纵向拉长"
+    ],
+    "note": "高窄的白字铺成三行，只有第二行前半段用红字标出年代。读者先抓到时间，再接着读完整段说明。",
+    "method": "在长字幕里先决定唯一需要强调的信息。其余文字统一字号和色彩，用换行组织句意；红字叠在实景上时，要单独检查亮暗处是否都看得清。",
+    "apply": "历史纪录片、知识视频、博物馆展项里的背景说明。",
+    "source": "用户提供的原始视频截图。",
+    "image": {
+      "path": "assets/screens/case-14.png",
+      "width": 1259,
+      "height": 264,
+      "alt": "石雕背景上的三行高窄说明字幕，第二行前段的年代用红色突出。"
+    },
+    "work": {
+      "creator": "食贫道",
+      "title": "电诈 摇滚 吴哥窟",
+      "url": "https://www.bilibili.com/video/BV1ssAWzNESr/"
+    }
   }
 ];
