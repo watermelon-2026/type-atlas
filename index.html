@@ -9,7 +9,7 @@
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css?v=2">
 <title>Type Atlas 字体设计灵感库</title>
-<script src="assets/cases.js?v=2" defer></script><script src="assets/app.js?v=2" defer></script>
+<script src="assets/cases.js?v=3" defer></script><script src="assets/app.js?v=3" defer></script>
 </head>
 <body>
 <a class="skip" href="#gallery-title">跳到案例</a>
@@ -24,12 +24,12 @@
  <h1>让文字，<br>先开口。</h1>
  <p>从视频片头、字幕和海报中，找一种适合自己的排字方式。</p>
  </div>
- <div class="search-row"><label class="search"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><span class="sr-only">搜索案例</span><input type="search" id="query" placeholder="搜索案例、用法、手法"></label><button class="random" id="random" title="随机看一例" aria-label="随机看一例">⤨</button></div>
+ <div class="search-row"><label class="search"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><span class="sr-only">搜索案例</span><input type="search" id="query" placeholder="搜索案例、作品名或手法"></label><button class="random" id="random" title="随机看一例" aria-label="随机看一例">⤨</button></div>
  <div id="facets"></div>
  <p class="side-note">这里收的是排字方法，不是字体下载。<br><a href="#" id="about-link">关于本图集 ↗</a></p>
 </aside>
 <section class="gallery-area" aria-labelledby="gallery-title">
- <div class="toolbar"><div><h2 id="gallery-title" tabindex="-1">全部案例</h2><span id="count" aria-live="polite"></span></div><div class="tools"><button id="clear" hidden>重置筛选</button><label class="sort"><span class="sr-only">排序</span><select id="sort"><option value="curated">精选顺序</option><option value="new">收录顺序</option><option value="name">标题顺序</option></select></label></div></div>
+ <div class="toolbar"><div><h2 id="gallery-title" tabindex="-1">全部案例</h2><span id="count" aria-live="polite"></span></div><div class="tools"><button id="clear" hidden>重置筛选</button><label class="sort"><span class="sr-only">排序</span><select id="sort"><option value="curated">精选顺序</option><option value="new">最新收录</option><option value="name">标题顺序</option></select></label></div></div>
  <div id="gallery" class="masonry"></div>
  <div id="empty" class="empty" hidden><h3>这一页暂时空着。</h3><p id="empty-note"></p><button id="empty-reset">回到全部案例</button></div>
  <noscript>请启用 JavaScript 浏览及筛选案例。</noscript>

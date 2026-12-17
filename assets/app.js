@@ -13,7 +13,7 @@ function refresh(){
 }
 function bookmark(id){if(saved.has(id))saved.delete(id);else saved.add(id);try{localStorage.setItem(key,JSON.stringify([...saved]));}catch{}if(page==="saved"){render();if(current)prior=ui.saved;}refresh();}
 function sample(x){
- const pic=window.TYPE_SCREENSHOTS[x.no-1];
+ const pic=x.image;
  const frame=e("div","specimen screenshot");
  const img=e("img");img.src=pic.path;img.alt=pic.alt;img.width=pic.width;img.height=pic.height;
  img.decoding="async";img.loading=ui.detail.open?"eager":"lazy";
@@ -25,7 +25,7 @@ function card(x){
 }
 function render(){
  const terms=ui.query.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
- shown=cases.filter(x=>(page==="all"||saved.has(x.id))&&groups.every(([k])=>!filter[k]||[].concat(x[k]).includes(filter[k]))&&terms.every(t=>[x.title,x.note,x.method,x.apply,x.type,...x.use,...x.tags,x.source,window.TYPE_SCREENSHOTS[x.no-1].alt].join(" ").toLowerCase().includes(t)));
+ shown=cases.filter(x=>(page==="all"||saved.has(x.id))&&groups.every(([k])=>!filter[k]||[].concat(x[k]).includes(filter[k]))&&terms.every(t=>[x.title,x.note,x.method,x.apply,x.type,...x.use,...x.tags,x.source,x.work.creator,x.work.title,x.work.title.replace(/\s/g,""),x.image.alt].join(" ").toLowerCase().includes(t)));
  if(ui.sort.value==="new")shown.sort((a,b)=>b.no-a.no);
  if(ui.sort.value==="name")shown.sort((a,b)=>a.title.localeCompare(b.title,"zh-CN"));
  ui["gallery-title"].textContent=page==="all"?"全部案例":"我的收藏";ui.count.textContent=shown.length+" 个案例";ui.gallery.replaceChildren(...shown.map(card));
@@ -52,18 +52,18 @@ function openItem(x,write){
  const close=frame("设计拆解 / "+String(x.no).padStart(2,"0")),wrap=e("div","d-body"),copy=e("div","d-text"),title=e("h2",null,x.title);
  title.id="detail-title";copy.append(title,e("p",null,x.note));
  for(const [k,v] of [["怎么做",x.method],["适合用在哪里",x.apply],["设计手法",x.tags.join(" · ")]])copy.append(e("h3",null,k),e("p",null,v));
- copy.append(e("h3",null,"参考笔记"),e("p","source",x.source+" 图片为笔记中的原始截图，保留原构图。"));
+ copy.append(e("h3",null,"参考笔记"),e("p","source",x.source+" 展示原始截图，保留原构图。"));
  const actions=e("div","d-actions"),save=b("收藏","action",()=>bookmark(x.id));save.dataset.save=x.id;
  const share=b("复制案例链接","action",async()=>{const url=new URL(location.href);url.hash="case="+x.id;try{await navigator.clipboard.writeText(url.href);share.textContent="已复制";}catch{const input=e("input");input.readOnly=true;input.value=url.href;input.setAttribute("aria-label","案例链接");actions.append(input);input.select();}});
- const original=e("a","action","查看原始截图 ↗");original.href=window.TYPE_SCREENSHOTS[x.no-1].path;original.target="_blank";original.rel="noopener";
- const credit=e("a",null,"食贫道《何以当归 2》 · B站 ↗");credit.href="https://www.bilibili.com/list/39627524?bvid=BV1g44y1t7Dm&oid=975842099";credit.target="_blank";credit.rel="noopener";
+ const original=e("a","action","查看原始截图 ↗");original.href=x.image.path;original.target="_blank";original.rel="noopener";
+ const credit=e("a",null,x.work.creator+"《"+x.work.title+"》 · B站 ↗");credit.href=x.work.url;credit.target="_blank";credit.rel="noopener";
  copy.append(e("h3",null,"作品出处"),credit);
  actions.append(save,share,original);copy.append(actions);wrap.append(sample(x),copy);ui.detail.append(wrap);
  if(write&&location.hash!=="#case="+x.id)history.replaceState(null,"","#case="+x.id);
  reveal(close);refresh();
 }
-function about(ev){ev.preventDefault();current=null;const close=frame("TYPE ATLAS / 01"),wrap=e("div","d-body about"),title=e("h2",null,"这里收集的是排字方法");title.id="detail-title";wrap.append(title,e("p",null,"第一批案例来自《字体设计收集》的观察笔记。图集保留笔记里的原始截图，用于对照排版分析。不提供字体或完整视频下载；截图权利归原作者。"),e("p",null,"可以按应用场景、字的角色、设计手法交叉筛选。收藏只保存在当前浏览器，不需要登录。"));ui.detail.append(wrap);reveal(close);}
-function route(){const id=location.hash.match(/^#case=([a-z-]+)$/)?.[1],x=cases.find(d=>d.id===id);if(x)openItem(x,false);else if(ui.detail.open)ui.detail.close();}
+function about(ev){ev.preventDefault();current=null;const close=frame("TYPE ATLAS / 01"),wrap=e("div","d-body about"),title=e("h2",null,"这里收集的是排字方法");title.id="detail-title";wrap.append(title,e("p",null,"图集收录不同作品的原始截图，用于对照排版分析，每个案例都标注作品出处。不提供字体或完整视频下载；截图权利归原作者。"),e("p",null,"可以按应用场景、字的角色、设计手法交叉筛选。收藏只保存在当前浏览器，不需要登录。"));ui.detail.append(wrap);reveal(close);}
+function route(){const id=location.hash.match(/^#case=([a-z0-9-]+)$/)?.[1],x=cases.find(d=>d.id===id);if(x)openItem(x,false);else if(ui.detail.open)ui.detail.close();}
 ui.detail.addEventListener("close",()=>{if(current&&location.hash==="#case="+current)history.replaceState(null,"",location.pathname+location.search);current=null;if(prior instanceof HTMLElement&&prior.isConnected)prior.focus({preventScroll:true});});
 ui.detail.addEventListener("click",ev=>{if(ev.target!==ui.detail)return;const r=ui.detail.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)ui.detail.close()});
 for(const p of ["all","saved"])ui[p].onclick=()=>{if(p!==page){page=p;reset();}};
